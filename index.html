@@ -1807,52 +1807,57 @@
 
     document.addEventListener("DOMContentLoaded", function () {
 
-  const form = document.getElementById("contact-form");
-  const status = document.getElementById("form-status");
-  const button = form.querySelector('button[type="submit"]');
+    const form = document.getElementById("contact-form");
+    const status = document.getElementById("form-status");
+    const button = form.querySelector('button[type="submit"]');
 
-  form.addEventListener("submit", async function (event) {
+    form.addEventListener("submit", async function (event) {
 
-    event.preventDefault();
+        event.preventDefault();
 
-    button.disabled = true;
-    status.textContent = "Invio in corso...";
-    
-    try {
+        button.disabled = true;
 
-      await emailjs.sendForm(
-        "service_lg0e7p8",
-        "template_q8hzkfd",
-        form
-      );
+        try {
 
-        await Swal.fire({
-      icon: 'success',
-      title: 'Messaggio inviato!',
-      text: 'Grazie per averci contattato. Ti risponderemo il prima possibile.',
-      confirmButtonText: 'Perfetto',
-      confirmButtonColor: '#3085d6'
-  });
-      
-      form.reset();
+            await emailjs.sendForm(
+                "service_lg0e7p8",
+                "template_q8hzkfd",
+                form
+            );
 
-    } catch (error) {
+            await Swal.fire({
+                icon: 'success',
+                title: 'Messaggio inviato!',
+                text: 'Grazie per averci contattato. Ti risponderemo il prima possibile.',
+                confirmButtonText: 'Perfetto',
+                confirmButtonColor: '#3085d6'
+            });
 
-    console.error("Errore EmailJS:", error);
-    console.error("Status:", error.status);
-    console.error("Text:", error.text);
+            form.reset();
 
-    status.textContent =
-        "Errore: " + (error.text || error.message || "Invio non riuscito");
+        } catch (error) {
 
-} finally {
-    button.disabled = false;
-}
+            console.error("Errore EmailJS:", error);
+            console.error("Status:", error.status);
+            console.error("Text:", error.text);
 
-  });
+            Swal.fire({
+                icon: 'error',
+                title: 'Invio non riuscito',
+                text: 'Non è stato possibile inviare il messaggio. Riprova più tardi.',
+                confirmButtonText: 'Chiudi',
+                confirmButtonColor: '#d33'
+            });
+
+        } finally {
+
+            button.disabled = false;
+
+        }
+
+    });
 
 });
-
   </script>
 
 </body>
