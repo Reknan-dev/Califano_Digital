@@ -1829,17 +1829,17 @@
       form.reset();
 
     } catch (error) {
+
     console.error("Errore EmailJS:", error);
     console.error("Status:", error.status);
     console.error("Text:", error.text);
 
-    statusMessage.textContent = 
+    status.textContent =
         "Errore: " + (error.text || error.message || "Invio non riuscito");
-  } finally {
 
-      button.disabled = false;
-
-    }
+} finally {
+    button.disabled = false;
+}
 
   });
 
