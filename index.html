@@ -1540,25 +1540,59 @@
       </p>
     </div>
 
-    <form class="contact__form">
+    <form class="contact__form" id="contact-form">
 
-      <div class="contact__row">
-        <input class="contact__input" type="text" placeholder="Nome">
-        <input class="contact__input" type="text" placeholder="Brand o Creator">
-        <input class="contact__input" type="email" placeholder="Email">
-      </div>
+  <div class="contact__row">
 
-      <textarea class="contact__textarea" placeholder="Testo"></textarea>
+    <input
+      class="contact__input"
+      type="text"
+      name="name"
+      placeholder="Nome"
+      required
+    >
 
-      <div class="contact__footer">
-        <button class="contact__btn" type="submit">
-          INVIA
-          <img class="mail__icon" src="./images/elements/Invio_Icon.png" alt="">
-          </svg>
-        </button>
-      </div>
+    <input
+      class="contact__input"
+      type="text"
+      name="brand_creator"
+      placeholder="Brand o Creator"
+      required
+    >
 
-    </form>
+    <input
+      class="contact__input"
+      type="email"
+      name="email"
+      placeholder="Email"
+      required
+    >
+
+  </div>
+
+  <textarea
+    class="contact__textarea"
+    name="message"
+    placeholder="Testo"
+    required
+  ></textarea>
+
+  <div class="contact__footer">
+
+    <button class="contact__btn" type="submit">
+      INVIA
+      <img
+        class="mail__icon"
+        src="./images/elements/Invio_Icon.png"
+        alt=""
+      >
+    </button>
+
+  </div>
+
+  <p id="form-status" role="status" aria-live="polite"></p>
+
+</form>
   </section>
 
   <footer>
@@ -1586,9 +1620,15 @@
   <!-- ═══════════════════════════════════════════════════════════
        SCRIPTS
   ═══════════════════════════════════════════════════════════ -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
   <script src="./js/main.js"></script>
   <script src="./js/creators-data.js"></script>
   <script src="./js/carousel-followers.js"></script>
+  <script>
+  emailjs.init({
+    publicKey: "W7kKQ2ND4yhGhEIIx"
+  });
+</script>
   <script>
 
     // ── Menu fullscreen overlay ──────────────────────────────────
@@ -1763,6 +1803,47 @@
       });
     });
 
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+  const form = document.getElementById("contact-form");
+  const status = document.getElementById("form-status");
+  const button = form.querySelector('button[type="submit"]');
+
+  form.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    button.disabled = true;
+    status.textContent = "Invio in corso...";
+    
+    try {
+
+      await emailjs.sendForm(
+        "service_j22nd5b",
+        "template_q8hzkfd",
+        form
+      );
+
+      status.textContent = "Messaggio inviato correttamente!";
+      form.reset();
+
+    } catch (error) {
+
+      console.error("Errore EmailJS:", error);
+
+      status.textContent =
+        "Si è verificato un errore. Riprova più tardi.";
+
+    } finally {
+
+      button.disabled = false;
+
+    }
+
+  });
+
+});
 
   </script>
 
