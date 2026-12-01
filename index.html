@@ -1829,13 +1829,13 @@
       form.reset();
 
     } catch (error) {
+    console.error("Errore EmailJS:", error);
+    console.error("Status:", error.status);
+    console.error("Text:", error.text);
 
-      console.error("Errore EmailJS:", error);
-
-      status.textContent =
-        "Si è verificato un errore. Riprova più tardi.";
-
-    } finally {
+    statusMessage.textContent = 
+        "Errore: " + (error.text || error.message || "Invio non riuscito");
+  } finally {
 
       button.disabled = false;
 
