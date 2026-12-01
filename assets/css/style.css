@@ -1884,6 +1884,63 @@ footer {
   color: white;
 }
 
+/* SWEET ALERT - C3 AGENCY */
+
+.swal2-popup {
+    background: #111111 !important;
+    border: 1px solid var(--color-accent) !important;
+    border-radius: 0 !important;
+    padding: 40px 30px !important;
+    font-family: var(--font-primary) !important;
+}
+
+.swal2-title {
+    color: #FFFFFF !important;
+    font-family: var(--font-primary) !important;
+    text-transform: uppercase;
+    font-size: 32px !important;
+}
+
+.swal2-html-container {
+    color: #CECECE !important;
+    font-family: var(--font-primary) !important;
+    font-size: 16px !important;
+}
+
+.swal2-confirm {
+    background: var(--color-accent) !important;
+    color: #111111 !important;
+    border-radius: 0 !important;
+    font-family: var(--font-primary) !important;
+    font-weight: bold !important;
+    text-transform: uppercase;
+    padding: 14px 35px !important;
+}
+
+.swal2-confirm:focus {
+    box-shadow: none !important;
+}
+
+.swal2-icon.swal2-success {
+    border-color: var(--color-accent) !important;
+    color: var(--color-accent) !important;
+}
+
+.swal2-icon.swal2-success [class^="swal2-success-line"] {
+    background-color: var(--color-accent) !important;
+}
+
+.swal2-icon.swal2-success .swal2-success-ring {
+    border-color: var(--color-accent) !important;
+}
+
+.swal2-icon.swal2-error {
+    border-color: #CECECE !important;
+}
+
+.swal2-icon.swal2-error [class^="swal2-x-mark-line"] {
+    background-color: #CECECE !important;
+}
 
 /* ═══════════════════════════════════════════════════════════════
    MEDIA QUERIES
